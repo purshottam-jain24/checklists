@@ -1,3 +1,10 @@
+> **Audit checklist — reference only. Read `docs/ai/checklists/README.md` before using it.**
+> The rule files in `docs/ai/*.md` and `AGENTS.md` **override** anything in this file.
+> - Commands here that touch a database, production, cloud resources or user data **MUST NOT** be run without the user's permission (`SECURITY.md` §1).
+> - "Read every file" means every file **relevant to the audit scope** the user approved.
+> - Findings are **reported**, not fixed, unless the user asks for fixes.
+> - Tool, framework and version names are examples, not facts about this project.
+
 # Project Documentation Checklist
 
 **Purpose:** A single, exhaustive checklist to generate complete onboarding documentation for ANY codebase. Designed for new developers joining a project, and optimized for use with local LLMs (Ollama, LM Studio, llama.cpp) or cloud AIs (Claude, ChatGPT, Gemini). Feed this file + the codebase to any model and it should produce a complete `Documentation.md` without missing a single point.

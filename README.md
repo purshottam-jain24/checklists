@@ -1,69 +1,97 @@
 # checklists
 
-A collection of exhaustive, LLM-friendly Markdown checklists for understanding, building, reviewing, and shipping software projects. Designed to be fed to **any** local or cloud AI (Ollama, LM Studio, llama.cpp, Claude, ChatGPT, Gemini) alongside a codebase so the model produces a complete report without missing a single point.
+Markdown rules and checklists that make AI coding agents work **consistently, safely and completely** on any project: web, mobile, desktop, games, backend/API, libraries, CLIs.
 
-No cloud APIs required. No telemetry. Just Markdown.
+Works with any AI: Claude Code, Cursor, Copilot, Codex, Windsurf, Gemini CLI, ChatGPT, or local models (Ollama, LM Studio, llama.cpp). No cloud APIs required. No telemetry. Just Markdown.
 
-## What's inside
+## Repository Structure
 
-| File | Use it when you want to... |
+```
+ai-rules/                    ← the kit: copy its contents into your project
+├── AGENTS.md                Main guide for agents: core rules, task types, bootstrap, workflow
+├── CLAUDE.md                Makes Claude Code load AGENTS.md automatically
+├── README.md                Setup and daily use
+└── docs/ai/
+    ├── PROJECT.md  RULES.md  GIT.md  REPO.md  FEATURES.md  CODE_REVIEW.md  DESIGN.md
+    ├── API.md  DATABASE.md  SECURITY.md  PERFORMANCE.md  TESTING.md  LAUNCH.md  INCIDENTS.md
+    └── checklists/          Exhaustive audit checklists, opened on demand
+```
+
+It works in two layers:
+
+| Layer | What it is | When the agent reads it |
+|---|---|---|
+| **Rule files** (`AGENTS.md`, `docs/ai/*.md`) | Short, binding rules: ask don't guess, one feature at a time, no deleting or database access without permission, clean git flow, design system, living docs | Every session / every matching task |
+| **Checklists** (`docs/ai/checklists/`) | Long, exhaustive checklists for audits and deep reviews | Only when an audit or deep task needs one |
+
+When they disagree, the rule files win.
+
+## Quick Start: Use the Rule Kit in Your Project
+
+1. Copy `ai-rules/AGENTS.md`, `ai-rules/CLAUDE.md` and `ai-rules/docs/ai/` into the **root** of your project.
+2. Tell your agent: **"Read AGENTS.md and run the bootstrap."**
+3. The agent scans your code, shows a summary, asks a few questions, and fills in the project details.
+4. From then on, it follows the rules and saves new rules you give it (*"From now on, buttons are fully rounded"*).
+
+Full guide: [ai-rules/README.md](ai-rules/README.md).
+
+## The Checklists
+
+All in [`ai-rules/docs/ai/checklists/`](ai-rules/docs/ai/checklists/). Which one to use and the audit protocol: [checklists/README.md](ai-rules/docs/ai/checklists/README.md).
+
+| Checklist | Use it when you want to... |
 |---|---|
-| [CODEBASE-ANALYSIS.md](CODEBASE-ANALYSIS.md) | Understand an unfamiliar codebase from scratch |
-| [Documentation.md](Documentation.md) | Generate onboarding docs for a new developer |
-| [API-DESIGN.md](API-DESIGN.md) | Design or review an HTTP/GraphQL/RPC API |
-| [DATABASE.md](DATABASE.md) | Review schema, indexes, migrations, and data integrity |
-| [SECURITY.md](SECURITY.md) | Run a security pass on an application |
-| [TESTING.md](TESTING.md) | Audit or build out a testing strategy |
-| [PERFORMANCE.md](PERFORMANCE.md) | Profile and optimize an application |
-| [ACCESSIBILITY.md](ACCESSIBILITY.md) | Ship accessible UI (WCAG-aligned) |
-| [SEO.md](SEO.md) | Audit technical and on-page SEO |
-| [CODE-REVIEW.md](CODE-REVIEW.md) | Run a thorough code review |
-| [REFACTORING.md](REFACTORING.md) | Plan and execute refactors safely |
-| [DEPLOYMENT.md](DEPLOYMENT.md) | Set up or review a deployment pipeline |
-| [INCIDENT-RESPONSE.md](INCIDENT-RESPONSE.md) | Handle and post-mortem production incidents |
+| [codebase-analysis.md](ai-rules/docs/ai/checklists/codebase-analysis.md) | Understand an unfamiliar codebase from scratch |
+| [documentation.md](ai-rules/docs/ai/checklists/documentation.md) | Generate onboarding docs for a new developer |
+| [api-design.md](ai-rules/docs/ai/checklists/api-design.md) | Design or review an HTTP/GraphQL/RPC API |
+| [database.md](ai-rules/docs/ai/checklists/database.md) | Review schema, indexes, migrations and data integrity |
+| [security.md](ai-rules/docs/ai/checklists/security.md) | Run a security pass on an application |
+| [testing.md](ai-rules/docs/ai/checklists/testing.md) | Audit or build out a testing strategy |
+| [performance.md](ai-rules/docs/ai/checklists/performance.md) | Profile and optimize an application |
+| [accessibility.md](ai-rules/docs/ai/checklists/accessibility.md) | Ship accessible UI (WCAG 2.1 AA) |
+| [seo.md](ai-rules/docs/ai/checklists/seo.md) | Audit technical and on-page SEO |
+| [code-review.md](ai-rules/docs/ai/checklists/code-review.md) | Run a thorough code review |
+| [refactoring.md](ai-rules/docs/ai/checklists/refactoring.md) | Plan and execute refactors safely |
+| [deployment.md](ai-rules/docs/ai/checklists/deployment.md) | Set up or review a deployment pipeline |
+| [incident-response.md](ai-rules/docs/ai/checklists/incident-response.md) | Handle and post-mortem production incidents |
 
-## How to use with a local LLM
+### Using a checklist on its own (any chat AI or local model)
 
-1. Pick the checklist that matches your task.
-2. Open your local model (Ollama, LM Studio, llama.cpp, Jan, etc.).
-3. Paste the checklist file as context, then attach or paste the relevant code.
-4. Use a prompt like the one below.
-
-### Example prompt
+Paste the checklist into your model with your code and use a prompt like:
 
 > You are a senior engineer. I am giving you a checklist and a codebase.
-> Go through **every** section of the checklist in order. For each bullet,
+> Go through **every** section of the checklist in order. For each item,
 > write the actual answer based on what you find in the code — do not skip
 > any item. Use exact file paths and line numbers. If something is not
-> present, write `Not found` and say where you looked. Output a single
-> Markdown report in the same section order as the checklist.
+> present, write `Not found` and say where you looked. Do not change any code.
+> Output a single Markdown report in the same section order as the checklist.
 
-Each checklist file also includes its own tailored "How to use" block at the top.
+Each checklist also has its own "How to use" block and a ready-made prompt template in its appendix.
 
-## How to use with a cloud AI
+## Why This Exists
 
-Same idea — drop the file into Claude, ChatGPT, or Gemini along with your code (or a GitHub link, if the tool supports it) and use the prompt above. The checklists are written so the model cannot silently drop sections.
-
-## Why these exist
-
-LLMs are great at answering narrow questions about code but tend to miss things when asked open-ended questions like "review this project." These checklists force **coverage**: every section must be addressed, every table must be filled, every `Not found` must be justified. That turns a chat into a complete report.
+LLMs answer narrow questions about code well but miss things on open-ended requests like "review this project", and they guess, over-build, or take risky actions when rules are vague. The **rule files** remove the guesswork (clear MUST / MUST NOT rules, a precedence order, and "ask first" for anything risky). The **checklists** force coverage: every section addressed, every `Not found` justified.
 
 ## Contributing
 
 Issues and PRs welcome. Good contributions:
 
 - New checklists for domains not yet covered (mobile, ML pipelines, game dev, embedded, data engineering, etc.)
-- Additional bullets for edge cases a real incident surfaced
+- Additional items for edge cases a real incident surfaced
 - Fixes for unclear or ambiguous wording
 - Translations
 
-Please keep the tone neutral, the bullets actionable, and the format consistent with existing files (table of contents, section numbering, `- [ ]` bullets).
+Guidelines:
+
+- **Rule files** (`ai-rules/AGENTS.md`, `ai-rules/docs/ai/*.md`) stay short, generic and binding. Use MUST / SHOULD / MAY, and `{{…}}` for unknown project values.
+- **New checklists** go in `ai-rules/docs/ai/checklists/` with a lowercase kebab-case name, start with the same reference banner as the existing ones, and get a row in [checklists/README.md](ai-rules/docs/ai/checklists/README.md) §2.
+- Keep the tone neutral, the items actionable, and the format consistent (section numbering, `- [ ]` items).
 
 ## License
 
 Dual-licensed:
 
-- **Code snippets** in the checklists: [MIT License](LICENSE)
+- **Code snippets**: [MIT License](LICENSE)
 - **Prose and checklist content**: [Creative Commons Attribution 4.0 (CC-BY-4.0)](LICENSE-docs)
 
-You may use either license — pick whichever fits your use case. Attribution is appreciated for the docs under CC-BY-4.0.
+You may use either license. Attribution is appreciated for the docs under CC-BY-4.0.

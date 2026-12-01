@@ -1,3 +1,10 @@
+> **Audit checklist — reference only. Read `docs/ai/checklists/README.md` before using it.**
+> The rule files in `docs/ai/*.md` and `AGENTS.md` **override** anything in this file.
+> - Commands here that touch a database, production, cloud resources or user data **MUST NOT** be run without the user's permission (`SECURITY.md` §1).
+> - "Read every file" means every file **relevant to the audit scope** the user approved.
+> - Findings are **reported**, not fixed, unless the user asks for fixes.
+> - Tool, framework and version names are examples, not facts about this project.
+
 # Universal Accessibility Audit Checklist
 
 **Standard:** WCAG 2.1 Level AA
