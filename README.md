@@ -88,7 +88,8 @@ All in [`ai/checklists/`](ai/checklists/). Which one to use and the audit protoc
 | [documentation.md](ai/checklists/documentation.md) | Generate onboarding docs for a new developer |
 | [api-design.md](ai/checklists/api-design.md) | Design or review an HTTP/GraphQL/RPC API |
 | [database.md](ai/checklists/database.md) | Review schema, indexes, migrations and data integrity |
-| [security.md](ai/checklists/security.md) | Run a security pass on an application |
+| [security.md](ai/checklists/security.md) | Run a security pass on a web application's code |
+| [app-security-audit.md](ai/checklists/app-security-audit.md) | Find secrets (incl. git history), reverse-engineering exposure and paywall bypasses in any mobile, web, desktop or backend app |
 | [testing.md](ai/checklists/testing.md) | Audit or build out a testing strategy |
 | [performance.md](ai/checklists/performance.md) | Profile and optimize an application |
 | [accessibility.md](ai/checklists/accessibility.md) | Ship accessible UI (WCAG 2.1 AA) |

@@ -3,7 +3,7 @@
 > **Status:** Generic template. Applies to any stack. Tool names are examples only.
 
 Apply this whenever the work touches databases, users, data, auth, payments, files, APIs, keys or infrastructure. If unsure whether something is safe, **stop and ask**.
-Schema / migration design rules: `DATABASE.md`. Full security audit: `checklists/security.md`.
+Schema / migration design rules: `DATABASE.md`. Security audits: `checklists/app-security-audit.md` (secrets, reverse engineering, client trust, mobile/desktop) and `checklists/security.md` (web app code).
 
 ---
 

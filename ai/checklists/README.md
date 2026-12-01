@@ -27,7 +27,9 @@ If a checklist item conflicts with a rule file, **the rule file wins**. Tell the
 | Write onboarding / developer documentation | `documentation.md` | `PROJECT.md` |
 | Design or review an API (REST, GraphQL, RPC, server actions, webhooks) | `api-design.md` | `API.md` |
 | Review schema, indexes, migrations, data integrity | `database.md` | `DATABASE.md`, `SECURITY.md` §1 |
-| Security audit | `security.md` | `SECURITY.md` |
+| Security audit of web app **code** (auth, access control, injection, headers, APIs) | `security.md` | `SECURITY.md` |
+| App security audit: **secrets** (incl. git history), reverse-engineering exposure, client-side trust / paywall bypass, mobile/desktop hardening. Has its own phases and report format; follow them | `app-security-audit.md` | `SECURITY.md` |
+| "Full security audit" | Both: `app-security-audit.md` first, then `security.md` (skip items already covered) | `SECURITY.md` |
 | Testing strategy / test audit | `testing.md` | `TESTING.md` |
 | Performance audit / optimization | `performance.md` | `PERFORMANCE.md` |
 | Accessibility audit (WCAG 2.1 AA) | `accessibility.md` | `DESIGN.md` §5 |

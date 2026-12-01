@@ -67,7 +67,7 @@ You **MUST** read this file at the start of every session, before doing anything
 | `ai/INCIDENTS.md` | Production incidents and hotfixes | Something is broken in production |
 
 ### Audit checklists (reference, on demand)
-`ai/checklists/` holds long, exhaustive checklists (security, testing, API, database, performance, accessibility, SEO, code review, refactoring, deployment, incident response, codebase analysis, documentation).
+`ai/checklists/` holds long, exhaustive checklists (security, app security & secrets, testing, API, database, performance, accessibility, SEO, code review, refactoring, deployment, incident response, codebase analysis, documentation).
 - Open one **only** when the task is an audit/deep review, or a rule file points to it. Its `README.md` says which one and how.
 - **Rule files always override checklists.**
 
