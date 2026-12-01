@@ -31,7 +31,7 @@ You **MUST** read this file at the start of every session, before doing anything
 
 ### Examples
 - Anything marked **"e.g."** or **"Example:"** is an illustration only. It is **not** a fact about this project.
-- Tool, framework and language names in these files are examples unless `docs/ai/PROJECT.md` confirms the project uses them.
+- Tool, framework and language names in these files are examples unless `ai/PROJECT.md` confirms the project uses them.
 
 ### Fact status labels (used in PROJECT.md and other filled sections)
 | Label | Meaning |
@@ -41,7 +41,7 @@ You **MUST** read this file at the start of every session, before doing anything
 | ❓ `unverified` | A guess or assumption. **MUST NOT** be relied on until verified or confirmed |
 
 ### Section references
-`FILE.md §N` means Section N of that file. All rule files live in `docs/ai/` except `AGENTS.md` and `CLAUDE.md` (repo root).
+`FILE.md §N` means Section N of that file. All rule files live in `ai/` except `AGENTS.md` and `CLAUDE.md` (repo root).
 
 ---
 
@@ -51,23 +51,23 @@ You **MUST** read this file at the start of every session, before doing anything
 | File | Purpose | Read when |
 |---|---|---|
 | `AGENTS.md` | Main rules and workflow | **Every session, first** |
-| `docs/ai/PROJECT.md` | What this project is: stack, structure, commands, features | **Every session, second** |
-| `docs/ai/RULES.md` | How rules and docs are added and updated | The user gives a rule, preference or correction; or docs need updating |
-| `docs/ai/GIT.md` | Branching, commits, push/pull, merging | Before **any** git command that changes state |
-| `docs/ai/REPO.md` | Repository structure and cleanliness | Creating, moving or removing files or folders; adding assets |
-| `docs/ai/FEATURES.md` | How to plan and build features | Building or changing any feature |
-| `docs/ai/CODE_REVIEW.md` | How code must be written; refactoring; reviewing | Writing, changing, refactoring or reviewing **any** code |
-| `docs/ai/DESIGN.md` | Visual design system, UI and accessibility rules | Any UI work. **N/A for projects with no UI** |
-| `docs/ai/API.md` | API contracts, errors, versioning | Creating or changing an API / endpoint / webhook. **N/A if no API** |
-| `docs/ai/DATABASE.md` | Schema, migrations, queries | Changing models, schema, migrations or queries. **N/A if no database** |
-| `docs/ai/SECURITY.md` | Database access permission, secrets, auth, privacy | Auth, user data, keys, payments, uploads, permissions, **any database access** |
-| `docs/ai/PERFORMANCE.md` | Performance rules and targets | Optimizing, or code on a hot path (lists, loops, queries, rendering) |
-| `docs/ai/TESTING.md` | What to test and when | Before saying a task is done; before any merge |
-| `docs/ai/LAUNCH.md` | Release, deployment, store, legal pages | Preparing a release, store submission, deployment or go-live |
-| `docs/ai/INCIDENTS.md` | Production incidents and hotfixes | Something is broken in production |
+| `ai/PROJECT.md` | What this project is: stack, structure, commands, features | **Every session, second** |
+| `ai/RULES.md` | How rules and docs are added and updated | The user gives a rule, preference or correction; or docs need updating |
+| `ai/GIT.md` | Branching, commits, push/pull, merging | Before **any** git command that changes state |
+| `ai/REPO.md` | Repository structure and cleanliness | Creating, moving or removing files or folders; adding assets |
+| `ai/FEATURES.md` | How to plan and build features | Building or changing any feature |
+| `ai/CODE_REVIEW.md` | How code must be written; refactoring; reviewing | Writing, changing, refactoring or reviewing **any** code |
+| `ai/DESIGN.md` | Visual design system, UI and accessibility rules | Any UI work. **N/A for projects with no UI** |
+| `ai/API.md` | API contracts, errors, versioning | Creating or changing an API / endpoint / webhook. **N/A if no API** |
+| `ai/DATABASE.md` | Schema, migrations, queries | Changing models, schema, migrations or queries. **N/A if no database** |
+| `ai/SECURITY.md` | Database access permission, secrets, auth, privacy | Auth, user data, keys, payments, uploads, permissions, **any database access** |
+| `ai/PERFORMANCE.md` | Performance rules and targets | Optimizing, or code on a hot path (lists, loops, queries, rendering) |
+| `ai/TESTING.md` | What to test and when | Before saying a task is done; before any merge |
+| `ai/LAUNCH.md` | Release, deployment, store, legal pages | Preparing a release, store submission, deployment or go-live |
+| `ai/INCIDENTS.md` | Production incidents and hotfixes | Something is broken in production |
 
 ### Audit checklists (reference, on demand)
-`docs/ai/checklists/` holds long, exhaustive checklists (security, testing, API, database, performance, accessibility, SEO, code review, refactoring, deployment, incident response, codebase analysis, documentation).
+`ai/checklists/` holds long, exhaustive checklists (security, testing, API, database, performance, accessibility, SEO, code review, refactoring, deployment, incident response, codebase analysis, documentation).
 - Open one **only** when the task is an audit/deep review, or a rule file points to it. Its `README.md` says which one and how.
 - **Rule files always override checklists.**
 
@@ -76,7 +76,7 @@ You **MUST** read this file at the start of every session, before doing anything
 2. **Project-Specific Rules** sections (rules the user added)
 3. The **most specific** rule file for the topic (e.g. `DESIGN.md` for UI, `GIT.md` for git)
 4. `AGENTS.md`
-5. Checklists in `docs/ai/checklists/`
+5. Checklists in `ai/checklists/`
 
 **Safety exception:** if a user instruction would break a safety rule (secrets, deleting things, database access, production, force-push, security), you **MUST** first say which rule it breaks and the risk in one or two lines, then follow the user's explicit confirmation. The user's permission covers **that action only**.
 
@@ -116,7 +116,7 @@ You **MUST** read this file at the start of every session, before doing anything
 
 **Docs**
 19. You **MUST** save every new user rule permanently in the right file and commit it (`RULES.md`).
-20. You **MUST** keep `docs/ai/PROJECT.md` up to date when the project changes (Section 7).
+20. You **MUST** keep `ai/PROJECT.md` up to date when the project changes (Section 7).
 21. You **MUST** keep the repository clean: nothing unused or unnecessary in any folder. If something looks unused, **ask** before removing it (`REPO.md`).
 
 ---
@@ -145,7 +145,7 @@ Everything else (installs, scripts, deploys, database/cloud/admin tools, anythin
 
 ## 5. First Session: Bootstrap (run once per project)
 
-Run this when `docs/ai/PROJECT.md` still says `Status: NOT GENERATED`, or is missing.
+Run this when `ai/PROJECT.md` still says `Status: NOT GENERATED`, or is missing.
 
 ### Step 1: Scan the codebase (read only, no changes)
 Read, in this order, only what exists:
@@ -160,7 +160,7 @@ Read, in this order, only what exists:
 For a large or unfamiliar codebase, the user **MAY** ask for a deeper scan using `checklists/codebase-analysis.md`.
 
 ### Step 2: Draft PROJECT.md
-Fill `docs/ai/PROJECT.md` using **only** what you found. Label every fact ✅ `verified` (with the file path) or ❓ `unverified`. Leave unknowns as `{{…}}`.
+Fill `ai/PROJECT.md` using **only** what you found. Label every fact ✅ `verified` (with the file path) or ❓ `unverified`. Leave unknowns as `{{…}}`.
 
 ### Step 3: Verify with the user
 Show the user a **short summary** (not the whole file):
@@ -194,7 +194,7 @@ You **MUST NOT** write the final PROJECT.md until the user confirms or corrects 
 ## 6. Every Session
 
 ### Start
-1. Read `AGENTS.md`, then `docs/ai/PROJECT.md`.
+1. Read `AGENTS.md`, then `ai/PROJECT.md`.
 2. Pick the task type (Section 4).
 3. Use PROJECT.md to find the relevant files. **Read only those files** and the rule files the task needs (Section 2). Don't re-scan the whole codebase.
 4. If PROJECT.md looks outdated (a file or folder it mentions doesn't exist, or a different stack), tell the user and update it (`RULES.md` §5).

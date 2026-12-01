@@ -40,8 +40,8 @@ The repository **MUST** stay clean, organized and easy to understand. Every file
 | Tests | `{{…}}` | |
 | Config | `{{…}}` | |
 | Scripts / tooling | `{{…}}` | |
-| Docs | `docs/` | ✅ |
-| AI rule files | `AGENTS.md`, `CLAUDE.md`, `docs/ai/` | ✅ |
+| Docs | `{{…}}` | |
+| AI rule files | `AGENTS.md`, `CLAUDE.md`, `ai/` | ✅ |
 
 ### Naming conventions
 - Files: `{{e.g. kebab-case / snake_case / PascalCase, taken from the existing code}}`

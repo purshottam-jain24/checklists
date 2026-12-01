@@ -2,7 +2,7 @@
 
 > **Status:** Generic template. It grows as the user adds rules.
 
-The files in `docs/ai/` are a **living system**. They start generic and grow with the project. This file defines exactly **how** they change, so nothing is lost and nothing is invented.
+The files in `ai/` are a **living system**. They start generic and grow with the project. This file defines exactly **how** they change, so nothing is lost and nothing is invented.
 
 ---
 
@@ -34,23 +34,23 @@ If it's unclear whether it's a one-time instruction or a permanent rule, you **M
 
 | Rule is about… | File |
 |---|---|
-| Colors, fonts, spacing, components, layout, UI behavior, animation, copy tone | `docs/ai/DESIGN.md` |
-| Code style, comments, naming, structure, simplicity, dependencies, refactoring | `docs/ai/CODE_REVIEW.md` |
-| Endpoints, API naming, error format, versioning, webhooks | `docs/ai/API.md` |
-| Schema, models, migrations, indexes, query style | `docs/ai/DATABASE.md` |
-| Speed targets, caching, optimization | `docs/ai/PERFORMANCE.md` |
-| Production incidents, hotfixes, rollbacks, on-call | `docs/ai/INCIDENTS.md` |
-| Branches, commits, push/pull, merging, PRs | `docs/ai/GIT.md` |
-| Folder structure, file placement, naming files, assets, cleanup | `docs/ai/REPO.md` |
-| How features are planned, built or delivered | `docs/ai/FEATURES.md` |
-| Tests, QA, devices, browsers | `docs/ai/TESTING.md` |
-| Auth, database **access permission**, data, keys, permissions, privacy | `docs/ai/SECURITY.md` |
-| Release, deployment, store, hosting, SEO, legal pages | `docs/ai/LAUNCH.md` |
+| Colors, fonts, spacing, components, layout, UI behavior, animation, copy tone | `ai/DESIGN.md` |
+| Code style, comments, naming, structure, simplicity, dependencies, refactoring | `ai/CODE_REVIEW.md` |
+| Endpoints, API naming, error format, versioning, webhooks | `ai/API.md` |
+| Schema, models, migrations, indexes, query style | `ai/DATABASE.md` |
+| Speed targets, caching, optimization | `ai/PERFORMANCE.md` |
+| Production incidents, hotfixes, rollbacks, on-call | `ai/INCIDENTS.md` |
+| Branches, commits, push/pull, merging, PRs | `ai/GIT.md` |
+| Folder structure, file placement, naming files, assets, cleanup | `ai/REPO.md` |
+| How features are planned, built or delivered | `ai/FEATURES.md` |
+| Tests, QA, devices, browsers | `ai/TESTING.md` |
+| Auth, database **access permission**, data, keys, permissions, privacy | `ai/SECURITY.md` |
+| Release, deployment, store, hosting, SEO, legal pages | `ai/LAUNCH.md` |
 | Communication, general workflow, anything else | `AGENTS.md` |
 
 If a rule fits two files: put it in the **most specific** one, and add `- See <FILE>.md: <short rule>` in the other.
 
-Rules **never** go into `docs/ai/checklists/`. Those are reference material (`checklists/README.md` §4).
+Rules **never** go into `ai/checklists/`. Those are reference material (`checklists/README.md` §4).
 
 ---
 

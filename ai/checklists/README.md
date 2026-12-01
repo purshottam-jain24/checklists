@@ -2,13 +2,13 @@
 
 > These are **long, exhaustive checklists** for audits, reviews and deep work.
 > They are **not** read every session. Open one **only** when a task calls for it (see the table below).
-> The rule files (`AGENTS.md`, `docs/ai/*.md`) **always override** these checklists.
+> The rule files (`AGENTS.md`, `ai/*.md`) **always override** these checklists.
 
 ---
 
 ## 1. Rules vs Checklists
 
-| | Rule files (`docs/ai/*.md`) | Checklists (`docs/ai/checklists/*.md`) |
+| | Rule files (`ai/*.md`) | Checklists (`ai/checklists/*.md`) |
 |---|---|---|
 | Purpose | How the agent **must** behave | What to **check** during an audit or deep task |
 | Read | Every session / every matching task | Only when the task needs it |
