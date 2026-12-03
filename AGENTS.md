@@ -105,7 +105,7 @@ You **MUST** read this file at the start of every session, before doing anything
 
 **Git**
 12. You **MUST NOT** commit or push directly to the production or integration branches. Always use a work branch (`GIT.md`).
-13. You **MUST** check for local changes and pull the latest code **before** starting code work (`GIT.md` §2).
+13. You **MUST** check for local changes and pull the latest code **before** starting code work, and **all changes MUST come with you onto the new branch**: never leave them behind in a stash or on the old branch (`GIT.md` §2).
 14. You **MUST NOT** add AI attribution (`Co-Authored-By`, "Generated with…", AI names or links) to commits, PRs, code or files, unless the user explicitly asks.
 
 **Safety**

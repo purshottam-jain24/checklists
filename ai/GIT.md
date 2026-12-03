@@ -41,17 +41,28 @@ Names: lowercase, hyphenated, short: `feature/user-login`, `fix/cart-total`.
 *Needed for code and docs changes. Not needed for questions or read-only audits (`AGENTS.md` §4).*
 
 ```bash
-git status                                # 1. Any uncommitted changes?
-git stash push -u -m "wip: <note>"        # 2. If yes: ASK the user, then stash (or commit) them
-git checkout {{INTEGRATION_BRANCH}}       # 3. Go to the integration branch
-git pull origin {{INTEGRATION_BRANCH}}    # 4. Get the latest code
-git checkout -b feature/<name>            # 5. Create a work branch
+git status                                     # 1. Any uncommitted changes? Note the current branch
+git stash push -u -m "carry: <note>"           # 2. If yes: stash them, ONLY to carry them over (step 6)
+git checkout {{INTEGRATION_BRANCH}}            # 3. Go to the integration branch
+git pull origin {{INTEGRATION_BRANCH}}         # 4. Get the latest code
+git checkout -b feature/<name>                 # 5. Create the new work branch
+git stash pop                                  # 6. If you stashed: bring the changes onto the new branch
+git status                                     # 7. Verify every change is present on the new branch
 ```
 
+### Changes MUST come with you to the new branch
+Your changes **MUST** be present on the new branch. The user must never have to refresh, re-open or hunt for their work.
+
+- **Uncommitted changes** (modified, staged and untracked files) **MUST** be carried over with steps 2 and 6. A stash is only a carrier: never leave changes in a stash.
+- **Commits on the previous branch that aren't merged into integration yet** won't be on a branch created from integration. Before step 3, check with `git log {{INTEGRATION_BRANCH}}..HEAD --oneline`. If it shows commits, tell the user and **ask**: create the new branch from the previous branch (keeps those commits), or from integration (leaves them on the previous branch)?
+- **Verify (step 7):** `git status` (and `git log` if commits were carried) shows everything that was there before. Tell the user in one line: *"Created `feature/<name>`; your N changed files came with it."*
+- **`git stash pop` conflicts:** stop. Don't discard or overwrite anything. Git keeps the stash when a pop fails; show the user the conflicting files and ask how to resolve them.
+- **Never** use `git checkout -- .`, `git restore .`, `git reset --hard`, `git clean` or `git stash drop` to "clean up" before switching branches. That deletes the user's work (`AGENTS.md` §3 rule 16).
+
+### Other rules
 - You **MUST NOT** start work on the production or integration branch.
 - You **MUST NOT** start from outdated code.
-- If you stashed, tell the user. Restore with `git stash pop` only when the user agrees.
-- Continuing an existing work branch? Check it out, then update it with the latest integration branch (Section 3).
+- Continuing an existing work branch? Carry any uncommitted changes the same way, check it out, then update it with the latest integration branch (Section 3).
 
 ---
 
@@ -134,6 +145,7 @@ This applies to commits, PRs, tags, release notes, code comments and files.
 ## 7. Never
 
 - ❌ Commit or push directly to production or integration
+- ❌ Switch or create branches and leave the user's changes behind (stash left un-popped, unmerged commits left on the old branch without asking)
 - ❌ Force-push to production or integration (`--force-with-lease` on your own work branch only)
 - ❌ Merge to production without explicit user approval
 - ❌ Commit secrets or credentials (if it happens: tell the user immediately; the secret must be **rotated**)
